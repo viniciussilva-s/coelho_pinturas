@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f2b3d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Coelho Pinturas">
+    <!-- Favicon / Apple Touch (simbolico) -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23eab308'/%3E%3Ctext x='50' y='68' font-size='32' text-anchor='middle' fill='%230f2b3d' font-weight='bold'%3ECP%3C/text%3E%3C/svg%3E">
+    <title>Coelho Pinturas | Orçamento Profissional - Fachadas</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f7fc;
+            color: #1a2a3f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        /* ========== HEADER PROFISSIONAL COM LOGO IMAGEM ========== */
+        .hero {
+            background: linear-gradient(130deg, #0a1c2a 0%, #143547 100%);
+            border-radius: 2rem;
+            padding: 1.8rem 2.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* .hero::before {
+            content: "🎨";
+            font-size: 180px;
+            opacity: 0.05;
+            position: absolute;
+            bottom: -30px;
+            right: -20px;
+            pointer-events: none;
+        } */
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        /* Logo-image personalizada */
+        .logo-image {
+            background: white;
+            border-radius: 60px;
+            width: 85px;
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 18px -8px rgba(0,0,0,0.3);
+            padding: 8px;
+            overflow: hidden;
+        }
+
+        .logo-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 50px;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: white;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: #facc15;
+            font-weight: 500;
+        }
+
+        .trust-badge {
+            background: rgba(234,179,8,0.15);
+            backdrop-filter: blur(8px);
+            padding: 0.6rem 1.4rem;
+            border-radius: 60px;
+            text-align: center;
+            border: 1px solid rgba(234,179,8,0.4);
+        }
+
+        .trust-badge span {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #facc15;
+            display: block;
+            line-height: 1;
+        }
+
+        .trust-badge small {
+            font-size: 0.7rem;
+            color: #ddd;
+        }
+
+        /* Serviço destaque */
+        .service-tagline {
+            margin-top: 1.2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.2rem;
+        }
+
+        .highlight-service {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .highlight-service i {
+            font-size: 1.8rem;
+            color: #eab308;
+        }
+
+        .highlight-service p {
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .contact-header {
+            display: flex;
+            gap: 1rem;
+            background: rgba(0,0,0,0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+        }
+
+        .contact-header a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .contact-header a i {
+            color: #25D366;
+            margin-right: 6px;
+        }
+
+        .contact-header a:hover {
+            color: #eab308;
+        }
+
+        /* Grid principal */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Card formulário */
+        .card {
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        .card-header {
+            background: #fef9e6;
+            padding: 1.4rem 2rem;
+            border-bottom: 2px solid #eab308;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #2c3e2f;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+            color: #2c3e50;
+        }
+
+        .input-group label i {
+            color: #eab308;
+            width: 18px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1.5px solid #e2edf2;
+            border-radius: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #eab308;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(234,179,8,0.2);
+        }
+
+        .double-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: #0f2b3d;
+            color: white;
+            border: none;
+            padding: 0.9rem 1.6rem;
+            border-radius: 2rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            transition: 0.2s;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .btn-primary:hover {
+            background: #1d4d6e;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #1e293b;
+            border: none;
+            padding: 0.9rem 1.6rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .error-message {
+            color: #dc2626;
+            font-size: 0.75rem;
+            margin-top: 0.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Preview orçamento */
+        .preview-card {
+            position: sticky;
+            top: 1.5rem;
+        }
+
+        .budget-preview {
+            background: #ffffff;
+            border-radius: 1.6rem;
+            padding: 1.8rem;
+            border: 1px solid #ffe6a3;
+            min-height: 480px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #8ba0b5;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .small-icon-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .small-icon-btn i {
+            margin-right: 6px;
+        }
+
+        .small-icon-btn:hover {
+            background: #eab308;
+            color: #0f2b3d;
+            border-color: #eab308;
+        }
+
+        /* Rodapé completo */
+        .footer {
+            margin-top: 3rem;
+            background: #0a1c2a;
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            color: #e2e8f0;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .footer-address i, .footer-tel i {
+            width: 28px;
+            color: #eab308;
+        }
+
+        .footer-tel a {
+            color: #facc15;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 6px 0;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 1.8rem;
+            font-size: 0.75rem;
+            border-top: 1px solid #2d4a62;
+            padding-top: 1.5rem;
+        }
+
+        /* Modal atalho celular */
+        .modal-shortcut {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .btn-shortcut {
+            background: #0f2b3d;
+            border-radius: 60px;
+            padding: 12px 20px;
+            color: white;
+            border: none;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .btn-shortcut i {
+            font-size: 1.2rem;
+        }
+        .modal-content {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            background: white;
+            border-radius: 24px;
+            padding: 16px 20px;
+            width: 280px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1001;
+            border: 1px solid #eab308;
+        }
+        .modal-content.active {
+            display: block;
+            animation: fadeUp 0.2s ease;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .modal-content h4 {
+            margin-bottom: 8px;
+            color: #0f2b3d;
+        }
+        .modal-content p {
+            font-size: 13px;
+            margin: 6px 0;
+        }
+        .close-modal {
+            float: right;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 860px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .preview-card {
+                position: static;
+            }
+            .logo-area {
+                flex-direction: column;
+                align-items: start;
+            }
+            .trust-badge {
+                align-self: flex-start;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        @media print {
+            /* Mantém o cabeçalho da empresa no PDF; esconde só botões e atalhos */
+            @page {
+                margin: 0;
+            }
+            .btn-group, .action-buttons, .modal-shortcut, .card-header .btn-secondary {
+                display: none !important;
+            }
+            body {
+                background: #fff;
+                /* -webkit-print-color-adjust: exact;
+                print-color-adjust: exact; */
+            }
+            .container {
+                max-width: 100%;
+                padding: 0.5rem;
+            }
+            .hero {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none;
+                border-radius: 1rem;
+                display: none;
+            }
+
+            /* .hero::before {
+                content: "🎨";
+                font-size: 180px;
+                opacity: 0.05;
+                position: absolute;
+                bottom: -30px;
+                right: -20px;
+                pointer-events: none;
+            } */
+            .preview-content{
+                min-height: calc(100vh - 540px);
+            }
+            .footer {
+                break-inside: avoid;
+                page-break-inside: avoid;
+                box-shadow: none;
+                display: none;
+            }
+            #form-orcamento {
+                display: none !important;
+            }
+            .preview-card {
+                position: static;
+            }
+            .preview-card .card-header{
+                display: none !important;
+            }
+            .card, .budget-preview {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+            .main-grid {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER PROFISSIONAL COM LOGO (IMAGEM DO USUÁRIO) -->
+    <div class="hero">
+        <div class="logo-area">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <!-- Logo via imagem enviada: 1000181116.png -->
+                <div class="logo-image">
+                    <img src="1000181116.png" alt="Coelho Pinturas Logo" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23eab308%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2222%22 text-anchor=%22middle%22 fill=%22%230f2b3d%22 font-weight=%22bold%22%3ECOELHO%3C/text%3E%3C/svg%3E';">
+                </div>
+                <div class="logo-text">
+                    <h1>COELHO PINTURAS</h1>
+                    <p><i class="fas fa-certificate"></i> CNPJ 55.678.127/0001-56</p>
+                </div>
+            </div>
+            <div class="trust-badge">
+                <span>20 anos</span>
+                <small>de tradição e excelência</small>
+            </div>
+        </div>
+        <div class="service-tagline">
+            <div class="highlight-service">
+                <i class="fas fa-building"></i>
+                <p><strong>ESPECIALISTAS EM FACHADAS</strong> — Residências e Comércios</p>
+                <i class="fas fa-paint-roller" style="margin-left: 8px;"></i>
+            </div>
+            <div class="contact-header">
+                <a href="https://wa.me/5511977221390" target="_blank"><i class="fab fa-whatsapp"></i> (11) 97722-1390</a>
+                <a href="https://wa.me/5511969143282" target="_blank"><i class="fab fa-whatsapp"></i> (11) 96914-3282</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRINCIPAL: FORM + ORÇAMENTO -->
+    <div class="main-grid">
+        <!-- FORMULÁRIO -->
+        <div id="form-orcamento" class="card">
+            <div class="card-header">
+                <h2><i class="fas fa-file-signature"></i> Solicitar Orçamento</h2>
+                <p style="font-size: 0.8rem; color: #5b6e4a;">Preencha os dados para um orçamento detalhado e profissional</p>
+            </div>
+            <div class="card-body">
+                <div class="input-group">
+                    <label><i class="fas fa-user"></i> Nome completo *</label>
+                    <input type="text" id="cliente" placeholder="Ex: Carla Menezes">
+                </div>
+                <div class="double-group">
+                    <div class="input-group">
+                        <label><i class="fas fa-envelope"></i> E-mail</label>
+                        <input type="email" id="email" placeholder="cliente@email.com">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-phone-alt"></i> Telefone (WhatsApp) </label>
+                        <input type="text" id="telefone" placeholder="(11) 91234-5678">
+                        <small style="margin-top: 4px; color: #94a3b8;">
+                            Somente números
+                        </small>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-brush"></i> Tipo de serviço *</label>
+                    <select id="servicoSelect">
+                        <option value="">-- Selecione --</option>
+                        <option value="Pintura de Fachada (Residencial)">Pintura de Fachada (Residencial)</option>
+                        <option value="Pintura de Fachada (Comercial)">Pintura de Fachada (Comercial)</option>
+                        <option value="Pintura Interna Completa">Pintura Interna Completa</option>
+                        <option value="Revestimento Texturizado">Revestimento Texturizado</option>
+                        <option value="Impermeabilização de Fachadas">Impermeabilização de Fachadas</option>
+                        <option value="Outro serviço">Outro serviço</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label><i class="fas fa-align-left"></i> Descrição detalhada</label>
+                    <textarea id="descricao" rows="3" placeholder="Ex: Fachada 80m², textura projetada, cor a definir..."></textarea>
+                </div>
+                <div class="double-group">
+                    <div class="input-group">
+                        <label><i class="fas fa-dollar-sign"></i> Valor total (R$) *</label>
+                        <input type="number" step="0.01" id="valor" placeholder="0,00">
+                    </div>
+                    <div class="input-group">
+                        <label><i class="fas fa-calendar"></i> Previsão de início</label>
+                        <input type="date" id="dataExecucao">
+                    </div>
+                </div>
+                <div id="formError" style="color: #b91c1c; font-size: 0.75rem; margin-bottom: 0.8rem;"></div>
+                <div class="btn-group">
+                    <button class="btn-primary" id="btnGerar"><i class="fas fa-calculator"></i> Gerar Orçamento</button>
+                    <button class="btn-secondary" id="btnLimpar"><i class="fas fa-eraser"></i> Limpar</button>
+                </div>
+                <div style="font-size: 0.7rem; background: #faf9f0; padding: 0.6rem; border-radius: 1rem; margin-top: 1rem;">
+                    <i class="fas fa-shield-alt"></i> Orçamento válido por 30 dias | Condições especiais para fachadas.
+                </div>
+            </div>
+        </div>
+
+        <!-- PREVIEW ORÇAMENTO -->
+        <div class="preview-card">
+            <div class="card" style="overflow: visible;">
+                <div class="card-header" style="justify-content: space-between; display: flex; align-items: center; flex-wrap: wrap;">
+                    <h2><i class="fas fa-scroll"></i> Orçamento Oficial</h2>
+                    <div class="action-buttons">
+                        <button class="small-icon-btn" id="btnPrint"><i class="fas fa-print"></i> Imprimir</button>
+                        <button class="small-icon-btn" id="btnWhats"><i class="fab fa-whatsapp"></i> Enviar</button>
+                        <button class="small-icon-btn" id="btnCopy"><i class="far fa-copy"></i> Copiar</button>
+                    </div>
+                </div>
+                <div class="budget-preview" id="resultado">
+                    <div class="empty-state">
+                        <i class="fas fa-file-invoice" style="font-size: 3rem; opacity: 0.4;"></i>
+                        <p style="margin-top: 1rem;">Preencha os campos e clique em <strong>Gerar Orçamento</strong><br>Documento com 20 anos de credibilidade.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER COM ENDEREÇO E TELEFONES -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-address">
+                <i class="fas fa-map-marker-alt"></i> <strong>Endereço</strong><br>
+                Rua Feliciano Malabia, 316 - Jardim Damasceno<br>
+                São Paulo - SP, CEP: 08210-040
+            </div>
+            <div class="footer-tel">
+                <i class="fab fa-whatsapp"></i> <strong>Atendimento WhatsApp</strong><br>
+                <a href="https://wa.me/5511977221390" target="_blank"><i class="fab fa-whatsapp"></i> (11) 97722-1390</a><br>
+                <a href="https://wa.me/5511969143282" target="_blank"><i class="fab fa-whatsapp"></i> (11) 96914-3282</a>
+                <p style="margin-top: 8px;"><i class="fas fa-certificate"></i> CNPJ: 55.678.127/0001-56</p>
+            </div>
+            <div>
+                <i class="fas fa-trophy"></i> <strong>20 anos transformando fachadas</strong><br>
+                <span style="font-size: 0.75rem;">Residências e comércios com qualidade premium.</span>
+            </div>
+        </div>
+        <div class="copyright">
+            © Coelho Pinturas - Todos os direitos reservados | Tradição e inovação desde 2005
+        </div>
+    </div>
+</div>
+
+<!-- BOTÃO FLUTUANTE ATALHO CELULAR + MODAL -->
+<div class="modal-shortcut">
+    <button class="btn-shortcut" id="shortcutBtn"><i class="fas fa-mobile-alt"></i> Atalho para Celular</button>
+    <div id="shortcutModal" class="modal-content">
+        <span class="close-modal" id="closeModalBtn">&times;</span>
+        <h4><i class="fas fa-plus-circle"></i> Adicionar à tela inicial</h4>
+        <p><strong>Android / Chrome:</strong> Toque em ⋮ (menu) → "Adicionar à tela inicial".</p>
+        <p><strong>iPhone / Safari:</strong> Toque em compartilhar → "Adicionar à Tela de Início".</p>
+        <p><i class="fab fa-whatsapp"></i> Acesso rápido ao orçamento e contatos.</p>
+    </div>
+</div>
+
+<script>
+    // Funções auxiliares
+    function formatMoney(value) {
+        let num = parseFloat(value);
+        if (isNaN(num)) return "0,00";
+        return num.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function gerarNumeroOrcamento() {
+        const agora = new Date();
+        const ano = agora.getFullYear();
+        const mes = String(agora.getMonth() + 1).padStart(2,'0');
+        const dia = String(agora.getDate()).padStart(2,'0');
+        const rand = Math.floor(Math.random() * 900 + 100);
+        return `CP-${ano}${mes}${dia}-${rand}`;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    let ultimoOrcamentoHTML = '';
+
+    function gerarOrcamentoHTML() {
+        let cliente = document.getElementById('cliente').value.trim();
+        let email = document.getElementById('email').value.trim();
+        let telefone = document.getElementById('telefone').value.trim();
+        let servico = document.getElementById('servicoSelect').value;
+        let descricao = document.getElementById('descricao').value.trim();
+        let valorRaw = document.getElementById('valor').value;
+        let dataExecucao = document.getElementById('dataExecucao').value;
+        let errorDiv = document.getElementById('formError');
+        errorDiv.innerText = '';
+
+        if (cliente === "") {
+            errorDiv.innerText = "⚠️ Preencha o nome do cliente.";
+            return null;
+        }
+        if (!servico || servico === "") {
+            errorDiv.innerText = "⚠️ Selecione o tipo de serviço.";
+            return null;
+        }
+        let valorNum = parseFloat(valorRaw);
+        if (isNaN(valorNum) || valorNum <= 0) {
+            errorDiv.innerText = "⚠️ Insira um valor total válido (ex: 2450,00).";
+            return null;
+        }
+
+        const valorFormatado = formatMoney(valorNum);
+        const dataAtual = new Date().toLocaleDateString('pt-BR');
+        const validade = new Date();
+        validade.setDate(validade.getDate() + 30);
+        const validadeStr = validade.toLocaleDateString('pt-BR');
+        const numeroOrc = gerarNumeroOrcamento();
+        const dataDesejada = dataExecucao ? 
+        // new Date(dataExecucao).toLocaleDateString('pt-BR') :
+        new Date(dataExecucao + 'T00:00:00').toLocaleDateString('pt-BR'):
+
+        "A combinar";
+
+        let servicoFinal = servico;
+        if (servico === "Outro serviço" && descricao) servicoFinal = `Outro: ${descricao.substring(0,100)}`;
+
+        const html = `
+            <div style="font-family:'Inter',sans-serif">
+                <div style="display:flex; justify-content:space-between; border-bottom:3px solid #eab308; padding-bottom:12px; margin-bottom:20px;">
+                    <div>
+                        <h3 style="margin:0; color:#0f2b3d;">COELHO PINTURAS</h3>
+                        <p style="margin:2px 0;font-size:12px;">🎨 Fachadas | Residencial e Comercial • 20 anos</p>
+                    </div>
+                    <div style="text-align:right"><strong>Orçamento:</strong> ${numeroOrc}<br><small>Emissão: ${dataAtual}</small></div>
+                </div>
+                <p><strong><i class="fas fa-user"></i> Cliente:</strong> ${escapeHtml(cliente)}</p>
+                ${email ? `<p><strong><i class="fas fa-envelope"></i> E-mail:</strong> ${escapeHtml(email)}</p>` : ''}
+                ${telefone ? `<p><strong><i class="fab fa-whatsapp"></i> Contato:</strong> ${escapeHtml(telefone)}</p>` : ''}
+                <div class="preview-content" style="background:#fefaf0; padding:14px; border-radius:16px; margin:16px 0;">
+                    <p><strong><i class="fas fa-brush"></i> Serviço:</strong> ${escapeHtml(servicoFinal)}</p>
+                    <p><strong><i class="fas fa-align-left"></i> Descrição:</strong> ${descricao ? escapeHtml(descricao) : 'Conforme necessidade do cliente'}</p>
+                    <p><strong><i class="fas fa-calendar-alt"></i> Previsão:</strong> ${dataDesejada}</p>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin:15px 0; background:#f3f6fc; padding:12px; border-radius:20px;">
+                    <span style="font-weight:800;">VALOR TOTAL</span>
+                    <span style="font-size:28px; font-weight:800; color:#0f2b3d;">R$ ${valorFormatado}</span>
+                </div>
+                <hr>
+                <div style="font-size:13px;">
+                    <p><i class="fas fa-check-circle"></i> Validade: ${validadeStr} | Pagamento à vista com 5% off ou parcelado.</p>
+                    <p><i class="fab fa-whatsapp"></i> (11) 97722-1390 / (11) 96914-3282</p>
+                    <p><i class="fas fa-map-pin"></i> Rua Feliciano Malabia, 316 - Jardim Damasceno - SP</p>
+                    <p><strong>CNPJ:</strong> 55.678.127/0001-56 • Garantia de 2 anos em serviços de fachada.</p>
+                </div>
+                <div style="margin-top:16px; font-size:10px; text-align:center; border-top:1px solid #f0e2bc; padding-top:10px;">
+                    Coelho Pinturas • 20 anos transformando superfícies
+                </div>
+            </div>
+        `;
+        return html;
+    }
+
+    function atualizarPreview() {
+        const htmlGerado = gerarOrcamentoHTML();
+        if (!htmlGerado) return false;
+        const resultadoDiv = document.getElementById('resultado');
+        resultadoDiv.innerHTML = htmlGerado;
+        ultimoOrcamentoHTML = htmlGerado;
+        return true;
+    }
+
+    // Eventos principais
+    document.getElementById('btnGerar').addEventListener('click', (e) => {
+        e.preventDefault();
+        atualizarPreview();
+        if (window.innerWidth <= 860) document.querySelector('.preview-card').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('btnLimpar').addEventListener('click', () => {
+        document.getElementById('cliente').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('telefone').value = '';
+        document.getElementById('servicoSelect').value = '';
+        document.getElementById('descricao').value = '';
+        document.getElementById('valor').value = '';
+        document.getElementById('dataExecucao').value = '';
+        document.getElementById('formError').innerText = '';
+        document.getElementById('resultado').innerHTML = `<div class="empty-state"><i class="fas fa-file-invoice" style="font-size: 3rem; opacity: 0.4;"></i><p style="margin-top: 1rem;">Preencha os campos e clique em <strong>Gerar Orçamento</strong><br>Documento com 20 anos de credibilidade.</p></div>`;
+        ultimoOrcamentoHTML = '';
+    });
+
+    document.getElementById('btnPrint').addEventListener('click', () => {
+        if (!ultimoOrcamentoHTML && document.getElementById('resultado').innerHTML.includes('empty-state')) {
+            alert('Gere um orçamento antes de imprimir.');
+            return;
+        }
+        window.print();
+    });
+
+    function obterTextoOrcamento() {
+        if (!ultimoOrcamentoHTML && document.getElementById('resultado').innerHTML.includes('empty-state')) {
+            alert('Nenhum orçamento gerado.');
+            return null;
+        }
+        const temp = document.createElement('div');
+        temp.innerHTML = ultimoOrcamentoHTML || document.getElementById('resultado').innerHTML;
+        let texto = temp.innerText.trim();
+        texto = `🏢 COELHO PINTURAS - ORÇAMENTO OFICIALxx 🎨\n\n${texto}\n\n📞 WhatsApp: (11) 97722-1390 / (11) 96914-3282\n🕊️ 20 anos de tradição.`;
+        return texto;
+    }
+
+    document.getElementById('btnWhats').addEventListener('click', () => {
+        const msg = obterTextoOrcamento();
+        
+        if (!msg) return;
+        // const numero = "5511977221390"; // número principal da empresa
+        const numero = `55${document.getElementById('telefone').value.replace(/\D/g, '')}`;
+        window.open(`https://wa.me/${numero}?text=${encodeURIComponent(msg)}`, '_blank');
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', () => {
+        const msg = obterTextoOrcamento();
+        if (msg) {
+            navigator.clipboard.writeText(msg).then(() => alert('Orçamento copiado com sucesso!')).catch(() => alert('Falha ao copiar.'));
+        }
+    });
+
+    // Modal atalho celular
+    const modal = document.getElementById('shortcutModal');
+    const shortcutBtn = document.getElementById('shortcutBtn');
+    const closeModal = document.getElementById('closeModalBtn');
+    shortcutBtn.addEventListener('click', () => {
+        modal.classList.toggle('active');
+    });
+    closeModal.addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+    window.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+    });
+</script>
+</body>
+</html>
